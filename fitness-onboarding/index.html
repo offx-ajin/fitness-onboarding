@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fitness App Onboarding</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="onboarding-wrapper">
+    <!-- Progress Bar -->
+    <div class="progress-container">
+        <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <!-- Slide 1: Welcome -->
+    <div class="slide active" id="slide-1">
+        <div class="slide-content">
+            <div class="icon-circle">💪</div>
+            <h1>Welcome to FitPro</h1>
+            <p>Your personal fitness companion</p>
+            <p class="subtitle">Let's get you started on your fitness journey!</p>
+        </div>
+        <div class="slide-footer"></div>
+    </div>
+
+    <!-- Slide 2: Profile Setup -->
+    <div class="slide" id="slide-2">
+        <div class="slide-content">
+            <h2>Tell us about yourself</h2>
+            <form id="profileForm">
+                <div class="form-group">
+                    <label for="name">Name *</label>
+                    <input type="text" id="name" placeholder="Enter your name" required>
+                </div>
+                <div class="form-group">
+                    <label for="age">Age *</label>
+                    <input type="number" id="age" placeholder="Enter your age" min="13" max="120" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email *</label>
+                    <input type="email" id="email" placeholder="Enter your email" required>
+                </div>
+            </form>
+        </div>
+        <div class="slide-footer"></div>
+    </div>
+
+    <!-- Slide 3: Fitness Level -->
+    <div class="slide" id="slide-3">
+        <div class="slide-content">
+            <h2>What's your fitness level?</h2>
+            <div class="options-grid">
+                <div class="option-card" data-level="beginner">
+                    <div class="option-emoji">🌱</div>
+                    <h3>Beginner</h3>
+                    <p>Just starting out</p>
+                </div>
+                <div class="option-card" data-level="intermediate">
+                    <div class="option-emoji">🏃</div>
+                    <h3>Intermediate</h3>
+                    <p>Some experience</p>
+                </div>
+                <div class="option-card" data-level="advanced">
+                    <div class="option-emoji">🏆</div>
+                    <h3>Advanced</h3>
+                    <p>Very active</p>
+                </div>
+            </div>
+            <input type="hidden" id="fitnessLevel" value="">
+        </div>
+        <div class="slide-footer"></div>
+    </div>
+
+    <!-- Slide 4: Goals -->
+    <div class="slide" id="slide-4">
+        <div class="slide-content">
+            <h2>What are your goals?</h2>
+            <p class="form-hint">Select all that apply</p>
+            <div class="checkbox-group">
+                <label class="checkbox-label">
+                    <input type="checkbox" name="goals" value="weight-loss">
+                    <span class="checkbox-text">💧 Weight Loss</span>
+                </label>
+                <label class="checkbox-label">
+                    <input type="checkbox" name="goals" value="muscle-gain">
+                    <span class="checkbox-text">💪 Build Muscle</span>
+                </label>
+                <label class="checkbox-label">
+                    <input type="checkbox" name="goals" value="endurance">
+                    <span class="checkbox-text">🏃 Improve Endurance</span>
+                </label>
+                <label class="checkbox-label">
+                    <input type="checkbox" name="goals" value="flexibility">
+                    <span class="checkbox-text">🤸 Increase Flexibility</span>
+                </label>
+            </div>
+        </div>
+        <div class="slide-footer"></div>
+    </div>
+
+    <!-- Slide 5: Preferences -->
+    <div class="slide" id="slide-5">
+        <div class="slide-content">
+            <h2>Workout Preferences</h2>
+            <div class="form-group">
+                <label for="frequency">How many days per week?</label>
+                <select id="frequency">
+                    <option value="">Select frequency</option>
+                    <option value="2">2 days a week</option>
+                    <option value="3">3 days a week</option>
+                    <option value="4">4 days a week</option>
+                    <option value="5">5 days a week</option>
+                    <option value="6">6+ days a week</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="time">Preferred workout time</label>
+                <select id="time">
+                    <option value="">Select time</option>
+                    <option value="morning">🌅 Morning (6AM-9AM)</option>
+                    <option value="midday">☀️ Midday (12PM-2PM)</option>
+                    <option value="evening">🌆 Evening (5PM-8PM)</option>
+                </select>
+            </div>
+        </div>
+        <div class="slide-footer"></div>
+    </div>
+
+    <!-- Slide 6: Notifications -->
+    <div class="slide" id="slide-6">
+        <div class="slide-content">
+            <h2>Stay Motivated</h2>
+            <p>Get reminders to keep you on track</p>
+            <div class="toggle-group">
+                <label class="toggle-label">
+                    <input type="checkbox" id="pushNotif" checked>
+                    <span class="toggle-text">📱 Push Notifications</span>
+                </label>
+                <label class="toggle-label">
+                    <input type="checkbox" id="emailNotif" checked>
+                    <span class="toggle-text">📧 Email Reminders</span>
+                </label>
+            </div>
+        </div>
+        <div class="slide-footer"></div>
+    </div>
+
+    <!-- Slide 7: Completion -->
+    <div class="slide" id="slide-7">
+        <div class="slide-content">
+            <div class="success-icon">✨</div>
+            <h1>All set!</h1>
+            <p>Your profile is ready</p>
+            <div class="summary-box">
+                <p>Let's begin your transformation journey. Stay consistent and you'll see results!</p>
+            </div>
+        </div>
+        <div class="slide-footer"></div>
+    </div>
+
+    <!-- Navigation -->
+    <div class="navigation">
+        <button id="prevBtn" class="btn btn-secondary">Back</button>
+        <button id="nextBtn" class="btn btn-primary">Next</button>
+    </div>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
